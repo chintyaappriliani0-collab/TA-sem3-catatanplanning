@@ -1,6 +1,6 @@
-# Tugas Akhir Semester 3 - Validasi Input Zod & Hono
+# Tugas Akhir Semester 3 - Backend API Catatan Planning & Validasi Zod
 
-Proyek backend REST API sederhana menggunakan **Hono**, **TypeScript**, dan **Zod** untuk melakukan validasi data registrasi pengguna.
+Proyek backend REST API menggunakan **Hono**, **TypeScript**, dan **Zod** untuk validasi registrasi pengguna serta pengelolaan catatan planning (*to-do list*).
 
 ## Teknologi yang Digunakan
 - **Runtime:** Node.js
@@ -27,13 +27,25 @@ Proyek backend REST API sederhana menggunakan **Hono**, **TypeScript**, dan **Zo
    ```
    Server akan berjalan di `http://localhost:3000`.
 
-## Daftar Endpoint & Pengujian
+## Daftar Endpoint & Validasi
 
+### 1. Status Server & Autentikasi
 - **`GET /`** — Mengecek status server berjalan.
-- **`POST /api/auth/register`** — Melakukan validasi input registrasi dengan ketentuan:
-  - `nama`: minimal 3 karakter
-  - `email`: format email valid
-  - `password`: minimal 6 karakter
-  - `umur`: angka minimal 17 tahun
+- **`POST /api/auth/register`** — Validasi pendaftaran akun baru dengan ketentuan:
+  - `nama`: string, minimal 3 karakter
+  - `email`: string, format email valid
+  - `password`: string, minimal 8 karakter
+  - `umur`: number, minimal 17 tahun
 
-Pengujian endpoint dapat langsung dilakukan menggunakan file `test.http` melalui ekstensi **REST Client** di VS Code.
+### 2. Catatan Planning (To-Do List)
+- **`GET /api/todos`** — Menampilkan seluruh daftar catatan planning.
+- **`POST /api/todos`** — Menambahkan catatan planning baru dengan validasi Zod:
+  - `judul`: string, minimal 3 karakter
+  - `kategori`: pilihan `'Kuliah'`, `'Pribadi'`, atau `'Kerja'`
+  - `prioritas`: pilihan `'Rendah'`, `'Sedang'`, atau `'Tinggi'` (default: `'Sedang'`)
+  - `deadline`: string, tanggal target penyelesaian (contoh: `'2026-12-10'`)
+- **`PATCH /api/todos/:id/toggle`** — Mengubah status selesai / belum selesai pada catatan berdasarkan ID.
+- **`DELETE /api/todos/:id`** — Menghapus catatan planning berdasarkan ID.
+
+## Pengujian API
+Pengujian seluruh endpoint dapat dilakukan langsung menggunakan file `test.http` melalui ekstensi **REST Client** di VS Code.
