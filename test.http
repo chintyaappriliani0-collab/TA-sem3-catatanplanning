@@ -1,0 +1,21 @@
+### 1. Uji Data Salah (Harus mengembalikan status 400 + rincian field error)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Al",
+  "email": "bukan-email-valid",
+  "password": "123",
+  "umur": 15
+}
+
+### 2. Uji Data Benar (Harus mengembalikan status 201 Created)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Chintya Appriliani",
+  "email": "chintya@example.com",
+  "password": "password123",
+  "umur": 20
+}
