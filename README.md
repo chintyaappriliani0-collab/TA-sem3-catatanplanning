@@ -1,6 +1,9 @@
 # Tugas Akhir Semester 3 - Backend API Catatan Planning & Validasi Zod
 
-Proyek backend REST API menggunakan **Hono**, **TypeScript**, dan **Zod** untuk validasi registrasi pengguna serta pengelolaan catatan planning (*to-do list*).
+Repositori tugas praktikum dan proyek akhir Pemrograman Web menggunakan **Hono**, **TypeScript**, dan **Zod**.
+
+## Struktur Direktori
+- **`project-1/`** — Backend REST API validasi registrasi akun & pengelolaan catatan planning (*to-do list*).
 
 ## Teknologi yang Digunakan
 - **Runtime:** Node.js
@@ -8,12 +11,12 @@ Proyek backend REST API menggunakan **Hono**, **TypeScript**, dan **Zod** untuk 
 - **Validasi:** Zod & `@hono/zod-validator`
 - **Bahasa:** TypeScript (`tsx`)
 
-## Cara Menjalankan Proyek
+## Cara Menjalankan Proyek (`project-1`)
 
-1. **Clone repositori ini:**
+1. **Clone repositori ini dan masuk ke folder `project-1`:**
    ```bash
    git clone [https://github.com/chintyaappriliani0-collab/Tugas-Akhir-sem-3.git](https://github.com/chintyaappriliani0-collab/Tugas-Akhir-sem-3.git)
-   cd Tugas-Akhir-sem-3
+   cd Tugas-Akhir-sem-3/project-1
    ```
 
 2. **Instal dependensi:**
@@ -48,4 +51,4 @@ Proyek backend REST API menggunakan **Hono**, **TypeScript**, dan **Zod** untuk 
 - **`DELETE /api/todos/:id`** — Menghapus catatan planning berdasarkan ID.
 
 ## Pengujian API
-Pengujian seluruh endpoint dapat dilakukan langsung menggunakan file `test.http` melalui ekstensi **REST Client** di VS Code.
+Pengujian seluruh endpoint dapat dilakukan langsung menggunakan file `project-1/test.http` melalui ekstensi **REST Client** di VS Code.
