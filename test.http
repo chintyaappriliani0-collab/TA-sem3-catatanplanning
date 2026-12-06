@@ -1,15 +1,15 @@
-### 1. Uji Data Salah (Harus mengembalikan status 400 + rincian field error)
+### 1. Uji Register Data Salah (Password kurang dari 8 karakter -> 400 Bad Request)
 POST http://localhost:3000/api/auth/register
 Content-Type: application/json
 
 {
   "nama": "Al",
   "email": "bukan-email-valid",
-  "password": "123",
+  "password": "1234567",
   "umur": 15
 }
 
-### 2. Uji Data Benar (Harus mengembalikan status 201 Created)
+### 2. Uji Register Data Benar (Password 8+ karakter -> 201 Created)
 POST http://localhost:3000/api/auth/register
 Content-Type: application/json
 
@@ -19,3 +19,31 @@ Content-Type: application/json
   "password": "password123",
   "umur": 20
 }
+
+### 3. Lihat Semua Catatan Planning
+GET http://localhost:3000/api/todos
+
+### 4. Tambah Catatan Planning (Data Salah -> 400 Bad Request)
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "judul": "AB",
+  "kategori": "Liburan",
+  "prioritas": "Tinggi",
+  "deadline": ""
+}
+
+### 5. Tambah Catatan Planning (Data Benar -> 201 Created)
+POST http://localhost:3000/api/todos
+Content-Type: application/json
+
+{
+  "judul": "Belajar Vue.js dan Cloudflare D1",
+  "kategori": "Kuliah",
+  "prioritas": "Tinggi",
+  "deadline": "2026-12-12"
+}
+
+### 6. Ubah Status Selesai Catatan ID 1
+PATCH http://localhost:3000/api/todos/1/toggle
